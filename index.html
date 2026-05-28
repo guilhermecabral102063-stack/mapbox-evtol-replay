@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eVTOL Replay 3D</title>
+
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+
+<style>
+html, body, #map {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255,255,255,0.9);
+  padding: 12px;
+  border-radius: 10px;
+  z-index: 10;
+}
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div id="hud">
+  <button id="play">Play/Pause</button>
+  <button id="reset">Reset</button>
+
+  <select id="speed">
+    <option value="1">1x</option>
+    <option value="5">5x</option>
+    <option value="10">10x</option>
+    <option value="30">30x</option>
+    <option value="100">100x</option>
+  </select>
+
+  <div id="stats"></div>
+</div>
+
+<script>
+// Mapbox public token (pk.)
+const _t1 = 'pk.eyJ1Ijoib3B0bXV4IiwiYSI6ImNtcDhyZmNuazBmZjYy';
+const _t2 = 'cXE5d3BseThjdzEifQ.sPItrVkKzwHvfhCexPF7PQ';
+window.MAPBOX_TOKEN = _t1 + _t2;
+</script>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

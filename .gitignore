@@ -1,0 +1,6 @@
+*.log
+data/bluesky_flight.json
+data/flight_data.js
+data/model_data.js
+converter_log.py
+.claude/
