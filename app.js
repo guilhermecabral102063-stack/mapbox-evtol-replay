@@ -169,8 +169,9 @@ function init() {
             if (lbl) lbl.textContent = FLIGHTS[idx].label;
         }
 
-        // Carrega voo 0 na inicialização
-        await loadFlight(0);
+        // Carrega voo indicado por ?flight=N na URL (padrão 0)
+        const _fp = parseInt(new URLSearchParams(window.location.search).get('flight') || '0', 10);
+        await loadFlight((_fp >= 0 && _fp < FLIGHTS.length) ? _fp : 0);
 
         // ── Câmera ────────────────────────────────────────────────────────
         function updateCamera(p) {
